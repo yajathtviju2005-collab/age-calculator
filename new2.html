@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Days Lived Calulator</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <div class="one">
+        <input type="date" id="aa">
+        <br>
+        <br>
+        <button onclick="cal()">Click</button>
+        <h1 id="response" style="color: antiquewhite;"></h1>
+        <script>
+            function cal(){
+                var a= document.getElementById("aa").value;
+                if(a == ""){
+                   document.getElementById("response").innerHTML = "Please enter a value";
+                   return;
+                }
+                var bithDate= new Date(a);
+                var today=new Date();
+                const diff=Math.abs(today-bithDate);
+                const diffDays=Math.ceil(diff/(1000*60*60*24));
+                document.getElementById("response").innerHTML="You lived "+diffDays+" Days";
+            }    
+        </script>
+    </div>
+</body>
+</html>
